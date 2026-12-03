@@ -314,7 +314,11 @@ function render(): void {
   // Badge #1330 / Soulbound - Binance Agent ID.
   rrect(322, 170, 380, 380, 24, INDIGO);
   drawCentered("AgentQuest", 274, 5, WHITE);
-  drawCentered("Agent ID Holder", 336, 4, WHITE);
+  // "Agent ID Holder" was scale 4 (356 px wide in a 380 px card: only
+  // 12 px side margins, final "r" almost touching the card edge).
+  // Scale 3 = 267 px wide, leaving (380-267)/2 = 56 px clear space
+  // on each side — well above the 8 px minimum.
+  drawCentered("Agent ID Holder", 338, 3, WHITE);
   drawCentered("Badge #1330", 392, 3, WHITE);
   drawCentered("Soulbound - Binance Agent ID", 437, 2, WHITE);
 
@@ -329,8 +333,11 @@ function render(): void {
   drawCentered("WALLET", 700, 2, FAINT);
   rrect(72, 722, 880, 86, 14, [216, 222, 235]);
   rrect(74, 724, 876, 82, 12, [242, 244, 250]);
-  drawCentered(WALLET.slice(0, 21), 734, 4, INK);
-  drawCentered(WALLET.slice(21), 768, 4, INK);
+  // Wallet lines were 34 px apart (y 734 / 768) with 28 px-tall glyphs,
+  // leaving only a 6 px gap between the two address rows. Spread them
+  // to y 730 / 772: 14 px gap, 8 px margins to the box edges (722-808).
+  drawCentered(WALLET.slice(0, 21), 730, 4, INK);
+  drawCentered(WALLET.slice(21), 772, 4, INK);
 
   // First check-in line — the memorable line, in its own box.
   rrect(72, 824, 880, 148, 14, INDIGO);
